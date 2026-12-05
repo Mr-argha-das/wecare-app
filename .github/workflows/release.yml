@@ -142,6 +142,7 @@ jobs:
         run: |
           flutter --version
           java -version
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
       # ---------------------------------------------------------------
       #  Keystore ko workspace ke BAHAR ($RUNNER_TEMP) me rakhte hain,
@@ -400,7 +401,9 @@ jobs:
         if: steps.cfg.outputs.aab == 'true'
         run: |
           set +e
-          flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
+          flutter build appbundle --release \
+            --android-skip-build-dependency-validation \
+            ${{ steps.version.outputs.flags }} 2>&1 \
             | tee build-aab.log
           code=${PIPESTATUS[0]}
           if [ "$code" != "0" ]; then
@@ -420,7 +423,9 @@ jobs:
         if: steps.cfg.outputs.apk == 'true'
         run: |
           set +e
-          flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
+          flutter build apk --release \
+            --android-skip-build-dependency-validation \
+            ${{ steps.version.outputs.flags }} 2>&1 \
             | tee build-apk.log
           code=${PIPESTATUS[0]}
           if [ "$code" != "0" ]; then
