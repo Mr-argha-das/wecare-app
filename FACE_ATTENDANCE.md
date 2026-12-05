@@ -51,20 +51,44 @@ Delete **nahi** kiya gaya. `My Attendance` ab 2 tabs me hai:
 
 ---
 
-## 2. API contract (jo app bhejta hai)
+## 2. API contract (LIVE backend se verify kiya hua)
+
+> Ye table ab guess nahi hai. `https://wecarehhcs.in/openapi.json` (FastAPI,
+> "Hospital Management System") se padh kar verify kiya gaya hai.
+> **Face attendance module backend par pehle se live hai — koi redeploy nahi chahiye.**
+
 
 | Method | Path | Request | Response |
 |---|---|---|---|
 | `GET` | `/nurse/face/status` | — | `enrolled`, `images`, `today{...}` |
 | `POST` | `/nurse/face/enroll` | `{"images": [6 × data-uri]}` | `{"message": "..."}` |
 | `DELETE` | `/nurse/face/enroll` | `{}` | — |
-| `POST` | `/nurse/face/punch` | `{"image", "type", "latitude", "longitude", "accuracy"}` | `{"time", "distance", "message"}` |
+| `POST` | `/nurse/face/punch` | `{"action"*, "image"*, "latitude", "longitude", "accuracy", "address"}` | `{"time", "distance", "message"}` |
 | `GET` | `/nurse/face/history?month=YYYY-MM` | — | `{"days":[...], "summary":{...}}` |
+
+`*` = backend schema me **required**.
+
+### ⚠️ v1.2.1 me thik kiya gaya bug
+
+Live `PunchRequest` schema **`action`** key maangta hai, par v1.2.0 sirf `type` /
+`punch_type` bhej raha tha → har punch **422 Validation Error** par fail hota.
+v1.2.1 ab `action` bhejta hai (purane alias bhi saath rehte hain; FastAPI
+extra keys ignore kar deta hai).
+
+Schema me `action` ka sirf type (`string`) likha hai, koi **enum nahi**, isliye
+exact value documented nahi thi. App isliye adaptive hai: pehle `in` / `out`
+try karta hai, aur agar backend *specifically `action` ke baare me* complain kare
+to `punch_in` / `punch_out` → `IN` / `OUT` → `PUNCH_IN` / `PUNCH_OUT` → `checkin` /
+`checkout` try karta hai. Jo value chal gayi wo yaad rakhi jaati hai, to
+retry sirf pehli baar hota hai. Business errors (jaise "aap pehle se punch in hain")
+par **retry nahi** hota — wo turant user ko dikhte hain.
 
 **Image format:** `"data:image/jpeg;base64,<...>"`, long side ≤ **720 px**, JPEG **q80** → normally **60–130 KB** (limit 250 KB).
 Resize/compress `image_picker` native side par karta hai (`maxWidth/maxHeight: 720`, `imageQuality: 80`) — koi extra library nahi.
 
 **Errors:** `ApiClient._handleError` pehle `body["detail"]` uthata hai, phir `body["message"]`.
+Agar `detail` ek **list** ho (FastAPI 422 validation errors), to ab usse readable
+`"field: message"` line banti hai — pehle raw `[{loc: ...}]` dump user ko dikh jaata tha.
 Backend ka Hindi message **jaisa hai waisa hi** snackbar me dikhta hai. 401 par auto-logout pehle se tha.
 
 **Timestamps:** backend IST bhejta hai → `IstTime` class device ke **local time** me convert karke `hh:mm a` format me dikhati hai. Agar string me timezone ho to wahi honour hoti hai.

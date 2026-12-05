@@ -208,9 +208,35 @@ class ApiClient {
       try {
         final body = jsonDecode(res.body);
         if (body is Map) {
-          message = body["detail"]?.toString() ??
-              body["message"]?.toString() ??
-              message;
+          final detail = body["detail"];
+
+          if (detail is List) {
+            // FastAPI 422 -> detail ek list of validation errors hoti hai:
+            // [{"loc": ["body", "action"], "msg": "Field required", ...}]
+            // Iska raw toString() user ko dikhana bekaar hai, isliye
+            // sirf msg/field nikaal kar readable line banate hain.
+            final parts = <String>[];
+            for (final item in detail) {
+              if (item is Map) {
+                final msg = item["msg"]?.toString().trim();
+                final loc = item["loc"];
+                String? field;
+                if (loc is List && loc.isNotEmpty) {
+                  field = loc.last.toString();
+                }
+                if (msg != null && msg.isNotEmpty) {
+                  parts.add(field == null ? msg : "$field: $msg");
+                }
+              } else {
+                parts.add(item.toString());
+              }
+            }
+            if (parts.isNotEmpty) message = parts.join(", ");
+          } else if (detail != null) {
+            message = detail.toString();
+          } else {
+            message = body["message"]?.toString() ?? message;
+          }
         }
       } catch (_) {
         // Keep the status-based fallback when the response is not JSON.

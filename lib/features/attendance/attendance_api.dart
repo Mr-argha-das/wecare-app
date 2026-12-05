@@ -41,12 +41,10 @@ class FaceAttendanceApi {
   }
 
   /// 6 face photos enroll karo.
+  ///
+  /// Verified schema:  EnrollRequest { images: string[] }
   static Future<String?> enrollFaces(List<String> dataUris) async {
-    final res = await ApiClient.postNoLog(_enroll, {
-      'images': dataUris,
-      // alias - agar backend dusra naam expect kare
-      'photos': dataUris,
-    });
+    final res = await ApiClient.postNoLog(_enroll, {'images': dataUris});
     final map = asMapOrNull(res);
     return asStringOrNull(pickValue(map, ['message', 'detail', 'msg']));
   }
@@ -54,6 +52,34 @@ class FaceAttendanceApi {
   /// Enrollment delete karo (dobara enroll karne se pehle).
   static Future<void> deleteEnrollment() async {
     await ApiClient.delete(_enroll, {});
+  }
+
+  /// Live backend ke OpenAPI schema se verify kiya hua contract:
+  ///
+  ///   PunchRequest {
+  ///     action    : string   (REQUIRED)
+  ///     image     : string   (REQUIRED)
+  ///     latitude  : number?  longitude: number?
+  ///     accuracy  : number?  address  : string?
+  ///   }
+  ///
+  /// `action` ki exact string values schema me documented nahi thi
+  /// (type sirf `string` hai, koi enum nahi). Isliye sabse common value
+  /// pehle try hoti hai, aur agar backend specifically *action* par
+  /// complain kare to agla variant try hota hai. Jo variant chal jaata
+  /// hai wo app band hone tak yaad rakha jaata hai.
+  static const Map<String, List<String>> _actionVariants = {
+    'in': ['in', 'punch_in', 'IN', 'PUNCH_IN', 'checkin'],
+    'out': ['out', 'punch_out', 'OUT', 'PUNCH_OUT', 'checkout'],
+  };
+
+  /// Jo `action` value kaam kar gayi, uska index.
+  static int _actionIndex = 0;
+
+  /// Kya ye error "action value galat hai" wala error lagta hai?
+  /// (Business errors jaise "pehle se punch in hain" par retry nahi hona chahiye.)
+  static bool _looksLikeActionError(Object e) {
+    return e.toString().toLowerCase().contains('action');
   }
 
   /// Face + GPS ke saath punch in/out.
@@ -67,20 +93,42 @@ class FaceAttendanceApi {
     required double longitude,
     double? accuracy,
   }) async {
-    final body = <String, dynamic>{
-      'image': imageDataUri,
-      'type': type,
-      'latitude': latitude,
-      'longitude': longitude,
-      // aliases
-      'punch_type': type,
-      'lat': latitude,
-      'lng': longitude,
-      if (accuracy != null) 'accuracy': accuracy,
-    };
+    final variants = _actionVariants[type] ?? [type];
 
-    final res = await ApiClient.postNoLog(_punch, body);
-    return PunchResult.fromJson(res, fallbackType: type);
+    Object? lastError;
+
+    // Pehle wo variant jo last time chala tha, phir baaki.
+    final order = <int>[
+      if (_actionIndex < variants.length) _actionIndex,
+      for (var i = 0; i < variants.length; i++)
+        if (i != _actionIndex) i,
+    ];
+
+    for (final idx in order) {
+      final body = <String, dynamic>{
+        'action': variants[idx], // REQUIRED - backend schema
+        'image': imageDataUri, // REQUIRED
+        'latitude': latitude,
+        'longitude': longitude,
+        if (accuracy != null) 'accuracy': accuracy,
+        // extra aliases - FastAPI inhe ignore kar deta hai, par agar
+        // backend kabhi inme se koi naam use kare to request fir bhi chalegi
+        'type': type,
+        'punch_type': type,
+      };
+
+      try {
+        final res = await ApiClient.postNoLog(_punch, body);
+        _actionIndex = idx; // ye value kaam kar gayi - yaad rakho
+        return PunchResult.fromJson(res, fallbackType: type);
+      } catch (e) {
+        lastError = e;
+        // Sirf tab agla variant try karo jab error `action` ke baare me ho.
+        if (!_looksLikeActionError(e)) rethrow;
+      }
+    }
+
+    throw lastError ?? Exception('Punch fail ho gaya.');
   }
 
   /// Mahine ki attendance history. [month] = "YYYY-MM"
@@ -148,6 +196,11 @@ String apiErrorText(Object error) {
   }
   if (lower.contains('timeoutexception') || lower.contains('timed out')) {
     return 'Server se jawab nahi mila. Dobara koshish karein.';
+  }
+  // Safety net: agar kabhi raw FastAPI validation dump aa jaaye
+  // ("[{loc: [body, action], msg: ...}]") to use user ko mat dikhao.
+  if (msg.startsWith('[{') || lower.contains('loc:')) {
+    return 'Request sahi nahi thi. App update karein ya support se baat karein.';
   }
   return msg;
 }
