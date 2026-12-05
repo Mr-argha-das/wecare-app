@@ -1,0 +1,39 @@
+==== AAB BUILD FAILED (exit 1) ====
+
+5:FAILURE: Build failed with an exception.
+10:* What went wrong:
+11:An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
+12:> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
+13:   > Error: Your project's Gradle version (8.14.3) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
+26:BUILD FAILED in 1m 35s
+28:Gradle task bundleRelease failed with exit code 1
+
+---- last 120 lines ----
+Upgrading gradle.properties
+Upgrading gradle.properties
+Running Gradle task 'bundleRelease'...                          
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/home/runner/work/wecare-app/wecare-app/android/app/build.gradle.kts' line: 4
+
+* What went wrong:
+An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
+> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
+   > Error: Your project's Gradle version (8.14.3) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
+     Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+     Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/wecare-app/wecare-app/android/gradle/wrapper/gradle-wrapper.properties. 
+     For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 35s
+Running Gradle task 'bundleRelease'...                             95.7s
+Gradle task bundleRelease failed with exit code 1
