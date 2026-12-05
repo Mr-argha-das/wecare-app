@@ -68,7 +68,7 @@ Delete **nahi** kiya gaya. `My Attendance` ab 2 tabs me hai:
 
 `*` = backend schema me **required**.
 
-### ⚠️ v1.2.1 me thik kiya gaya bug
+### ⚠️ v1.2.1 me thik kiya gaya bug (build #10)
 
 Live `PunchRequest` schema **`action`** key maangta hai, par v1.2.0 sirf `type` /
 `punch_type` bhej raha tha → har punch **422 Validation Error** par fail hota.
