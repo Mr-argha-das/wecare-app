@@ -2,11 +2,9 @@
 
 5:FAILURE: Build failed with an exception.
 10:* What went wrong:
-11:An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
-12:> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
-13:   > Error: Your project's Gradle version (8.14.3) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
-26:BUILD FAILED in 1m 35s
-28:Gradle task bundleRelease failed with exit code 1
+11:Build completed with 1 failures.
+20:BUILD FAILED in 1m 1s
+22:Gradle task bundleRelease failed with exit code 1
 
 ---- last 120 lines ----
 Upgrading gradle.properties
@@ -16,17 +14,11 @@ Running Gradle task 'bundleRelease'...
 FAILURE: Build failed with an exception.
 
 * Where:
-Build file '/home/runner/work/wecare-app/wecare-app/android/app/build.gradle.kts' line: 4
+Build file '/home/runner/work/wecare-app/wecare-app/android/build.gradle.kts' line: 16
 
 * What went wrong:
-An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-plugin']
-> Failed to apply plugin 'dev.flutter.flutter-gradle-plugin'.
-   > Error: Your project's Gradle version (8.14.3) is lower than Flutter's minimum supported version of 9.3.1. Please upgrade your Gradle version. 
-     Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
-
-     Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/wecare-app/wecare-app/android/gradle/wrapper/gradle-wrapper.properties. 
-     For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
-
+Build completed with 1 failures.
+> 'com.android.build.api.dsl.ApplicationDefaultConfig com.android.build.api.dsl.ApplicationExtension.getDefaultConfig()'
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -34,6 +26,6 @@ An exception occurred applying plugin request [id: 'dev.flutter.flutter-gradle-p
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 35s
-Running Gradle task 'bundleRelease'...                             95.7s
+BUILD FAILED in 1m 1s
+Running Gradle task 'bundleRelease'...                             62.4s
 Gradle task bundleRelease failed with exit code 1
