@@ -54,7 +54,7 @@ on:
     #  manually run trigger nahi ho sakta - push hi trigger hai.)
     # .aab deliver hone ke baad ye branch filter hata denge.
     branches:
-      - arena/01a10c30-wecare-app
+      - arena/ed1f36ce-wecare-app
     tags:
       - "v*"
 
@@ -123,10 +123,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # -----------------------------------------------------------------
+      #  Flutter version PINNED hai - float NAHI karni chahiye.
+      #
+      #  Flutter 3.50.x ne minimum Gradle 9.3.1 kar diya. Is project me
+      #  AGP 8.11.1 + Gradle 8.14.3 hai, aur AGP 8.11 Gradle 9 support
+      #  nahi karta (naya flutter-gradle-plugin
+      #  ApplicationExtension.getDefaultConfig() par crash karta hai).
+      #
+      #  3.47.9 wahi toolchain hai jisse build #6 ka signed AAB bana tha.
+      #  Isse badalne se pehle AGP + Gradle wrapper upgrade karna padega.
+      # -----------------------------------------------------------------
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache Gradle
@@ -142,6 +154,7 @@ jobs:
         run: |
           flutter --version
           java -version
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
       # ---------------------------------------------------------------
       #  Keystore ko workspace ke BAHAR ($RUNNER_TEMP) me rakhte hain,
@@ -333,6 +346,42 @@ jobs:
       - name: Flutter pub get
         run: flutter pub get
 
+      # ---------------------------------------------------------------
+      #  flutter analyze ka poora output file me likh dete hain.
+      #  Ye step kabhi fail nahi karta (warnings/infos purane code me
+      #  bhi hain). Asli gate neeche `flutter build` hai. Report branch
+      #  par commit ho jaati hai - Actions logs sandbox se download
+      #  nahi hote, isliye git hi feedback channel hai.
+      # ---------------------------------------------------------------
+      - name: Flutter analyze
+        run: |
+          set +e
+          flutter analyze --no-pub > analyze-report.txt 2>&1
+          CODE=$?
+          ERRORS=$(grep -cE "^[[:space:]]*error " analyze-report.txt)
+          WARNS=$(grep -cE "^[[:space:]]*warning " analyze-report.txt)
+          {
+            echo ""
+            echo "---- summary ----"
+            echo "exit code : $CODE"
+            echo "errors    : $ERRORS"
+            echo "warnings  : $WARNS"
+          } >> analyze-report.txt
+          echo "errors=$ERRORS  warnings=$WARNS  exit=$CODE"
+          {
+            echo "### flutter analyze"
+            echo ""
+            echo "errors: \`$ERRORS\` | warnings: \`$WARNS\`"
+            echo ""
+            echo '```'
+            grep -E "^[[:space:]]*(error|warning) " analyze-report.txt | head -n 60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ERRORS" -gt 0 ]; then
+            echo "::warning::flutter analyze me $ERRORS error hain - build fail hoga"
+          fi
+          exit 0
+
       - name: Resolve version
         id: version
         env:
@@ -357,13 +406,48 @@ jobs:
           echo "versionName=$NAME   versionCode=${CODE:-<pubspec>}"
 
       # ---------------------------------------------------------------
+      # Build output ko file me bhi capture karte hain, taki fail hone par
+      # error committed report me mil jaye (Actions logs API sandbox se
+      # reachable nahi hai).
       - name: Build AAB (Play Store)
         if: steps.cfg.outputs.aab == 'true'
-        run: flutter build appbundle --release ${{ steps.version.outputs.flags }}
+        run: |
+          set +e
+          flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
+            | tee build-aab.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" != "0" ]; then
+            {
+              echo "==== AAB BUILD FAILED (exit $code) ===="
+              echo
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+                build-aab.log | tail -80
+              echo
+              echo "---- last 120 lines ----"
+              tail -120 build-aab.log
+            } > build-error.txt
+          fi
+          exit $code
 
       - name: Build APK (direct install / testing)
         if: steps.cfg.outputs.apk == 'true'
-        run: flutter build apk --release ${{ steps.version.outputs.flags }}
+        run: |
+          set +e
+          flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
+            | tee build-apk.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" != "0" ]; then
+            {
+              echo "==== APK BUILD FAILED (exit $code) ===="
+              echo
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+                build-apk.log | tail -80
+              echo
+              echo "---- last 120 lines ----"
+              tail -120 build-apk.log
+            } >> build-error.txt
+          fi
+          exit $code
 
       # ---------------------------------------------------------------
       #  Sabse important check: build.gradle.kts chupchap DEBUG key par
@@ -514,20 +598,24 @@ jobs:
 
       # signing-report.txt branch par commit karo (agent ise git se padh sake,
       # kyunki Actions logs/artifacts sandbox se reachable nahi hain)
-      - name: Commit signing report
+      - name: Commit build reports
         if: always() && github.ref_type == 'branch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          [ -f signing-report.txt ] || exit 0
-          echo "release: ${RELEASE_URL:-n/a}" >> signing-report.txt
+          set +e
+          [ -f signing-report.txt ] && \
+            echo "release: ${RELEASE_URL:-n/a}" >> signing-report.txt
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f signing-report.txt
+          for f in signing-report.txt analyze-report.txt build-error.txt; do
+            [ -f "$f" ] && git add -f "$f"
+          done
           git diff --staged --quiet && exit 0
-          git commit -q -m "ci: signing report for run ${GITHUB_RUN_NUMBER} [skip ci]"
+          git commit -q -m "ci: build reports for run ${GITHUB_RUN_NUMBER} [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" >/dev/null 2>&1
           git push origin "HEAD:${GITHUB_REF_NAME}"
+          exit 0
 
       # ---------------------------------------------------------------
       - name: Cleanup secrets from runner
