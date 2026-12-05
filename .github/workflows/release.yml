@@ -393,13 +393,48 @@ jobs:
           echo "versionName=$NAME   versionCode=${CODE:-<pubspec>}"
 
       # ---------------------------------------------------------------
+      # Build output ko file me bhi capture karte hain, taki fail hone par
+      # error committed report me mil jaye (Actions logs API sandbox se
+      # reachable nahi hai).
       - name: Build AAB (Play Store)
         if: steps.cfg.outputs.aab == 'true'
-        run: flutter build appbundle --release ${{ steps.version.outputs.flags }}
+        run: |
+          set +e
+          flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
+            | tee build-aab.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" != "0" ]; then
+            {
+              echo "==== AAB BUILD FAILED (exit $code) ===="
+              echo
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+                build-aab.log | tail -80
+              echo
+              echo "---- last 120 lines ----"
+              tail -120 build-aab.log
+            } > build-error.txt
+          fi
+          exit $code
 
       - name: Build APK (direct install / testing)
         if: steps.cfg.outputs.apk == 'true'
-        run: flutter build apk --release ${{ steps.version.outputs.flags }}
+        run: |
+          set +e
+          flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
+            | tee build-apk.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" != "0" ]; then
+            {
+              echo "==== APK BUILD FAILED (exit $code) ===="
+              echo
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+                build-apk.log | tail -80
+              echo
+              echo "---- last 120 lines ----"
+              tail -120 build-apk.log
+            } >> build-error.txt
+          fi
+          exit $code
 
       # ---------------------------------------------------------------
       #  Sabse important check: build.gradle.kts chupchap DEBUG key par
@@ -560,7 +595,7 @@ jobs:
             echo "release: ${RELEASE_URL:-n/a}" >> signing-report.txt
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in signing-report.txt analyze-report.txt; do
+          for f in signing-report.txt analyze-report.txt build-error.txt; do
             [ -f "$f" ] && git add -f "$f"
           done
           git diff --staged --quiet && exit 0
