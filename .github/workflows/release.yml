@@ -123,10 +123,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # -----------------------------------------------------------------
+      #  Flutter version PINNED hai - float NAHI karni chahiye.
+      #
+      #  Flutter 3.50.x ne minimum Gradle 9.3.1 kar diya. Is project me
+      #  AGP 8.11.1 + Gradle 8.14.3 hai, aur AGP 8.11 Gradle 9 support
+      #  nahi karta (naya flutter-gradle-plugin
+      #  ApplicationExtension.getDefaultConfig() par crash karta hai).
+      #
+      #  3.47.9 wahi toolchain hai jisse build #6 ka signed AAB bana tha.
+      #  Isse badalne se pehle AGP + Gradle wrapper upgrade karna padega.
+      # -----------------------------------------------------------------
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache Gradle
@@ -401,9 +413,7 @@ jobs:
         if: steps.cfg.outputs.aab == 'true'
         run: |
           set +e
-          flutter build appbundle --release \
-            --android-skip-build-dependency-validation \
-            ${{ steps.version.outputs.flags }} 2>&1 \
+          flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
             | tee build-aab.log
           code=${PIPESTATUS[0]}
           if [ "$code" != "0" ]; then
@@ -423,9 +433,7 @@ jobs:
         if: steps.cfg.outputs.apk == 'true'
         run: |
           set +e
-          flutter build apk --release \
-            --android-skip-build-dependency-validation \
-            ${{ steps.version.outputs.flags }} 2>&1 \
+          flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
             | tee build-apk.log
           code=${PIPESTATUS[0]}
           if [ "$code" != "0" ]; then
