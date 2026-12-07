@@ -518,7 +518,9 @@ jobs:
             "Face enroll karein" \
             "/nurse/face/punch" \
             "/nurse/face/enroll" \
-            "/nurse/face/status"
+            "/nurse/face/status" \
+            "/nurse/self-signup" \
+            "Apply for Job"
           do
             if [ -n "$so" ] && grep -qa -- "$needle" "$so"; then
               echo "  FOUND    : $needle" >> apk-proof.txt
