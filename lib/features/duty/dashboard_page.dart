@@ -6,6 +6,7 @@ import 'package:healthcare/core/storage/payment_storage.dart';
 import 'package:healthcare/core/theme/app_theme.dart';
 import 'package:healthcare/features/attendance/attendance_card.dart';
 import 'package:healthcare/core/app_build_info.dart';
+import 'package:healthcare/config/feature_flags.dart';
 import 'package:healthcare/features/duty/nurse_profile.dart';
 import 'package:healthcare/features/payment/payment_verification_page.dart';
 
@@ -51,7 +52,11 @@ class _DashboardPageState extends State<DashboardPage> {
     ============================== */
       final res = await ApiClient.get("/nurse/profile/me/json");
 
-      final payment = await ApiClient.get("/payments/my-status");
+      // 💸 Free mode: payment status check hi nahi karte, nurse seedha
+      // dashboard par aa jaata hai.
+      final dynamic payment = kRequireOnboardingPayment
+          ? await ApiClient.get("/payments/my-status")
+          : <String, dynamic>{"paid": true};
       if (payment["paid"] != true) {
         final nurseId = res["nurse"]["id"]?.toString();
         final orderId = payment["order_id"]?.toString();

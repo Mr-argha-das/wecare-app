@@ -14,10 +14,10 @@
 library;
 
 /// pubspec.yaml ke `version:` ka pehla hissa (versionName).
-const String kAppVersion = '1.2.2';
+const String kAppVersion = '1.3.0';
 
 /// pubspec.yaml ke `version:` ka `+` ke baad wala hissa (versionCode).
-const int kAppBuildNumber = 13;
+const int kAppBuildNumber = 14;
 
 /// UI me dikhane ke liye short label, jaise `v1.2.2 (13)`.
 const String kAppBuildLabel = 'v$kAppVersion ($kAppBuildNumber)';
