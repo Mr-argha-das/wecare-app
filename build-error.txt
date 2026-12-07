@@ -1,0 +1,144 @@
+==== AAB BUILD FAILED (exit 1) ====
+
+229:FAILURE: Build failed with an exception.
+231:* What went wrong:
+232:Execution failed for task ':app:mapReleaseSourceSetPaths'.
+237:      > Failed to list versions for com.razorpay:checkout.
+240:      > Failed to list versions for com.razorpay:checkout.
+243:      > Failed to list versions for com.razorpay:checkout.
+246:      > Failed to list versions for com.razorpay:checkout.
+249:      > Failed to list versions for com.razorpay:checkout.
+252:      > Failed to list versions for com.razorpay:checkout.
+255:      > Failed to list versions for com.razorpay:checkout.
+258:      > Failed to list versions for com.razorpay:checkout.
+261:      > Failed to list versions for com.razorpay:checkout.
+264:      > Failed to list versions for com.razorpay:checkout.
+267:      > Failed to list versions for com.razorpay:checkout.
+270:      > Failed to list versions for com.razorpay:checkout.
+273:      > Failed to list versions for com.razorpay:checkout.
+276:      > Failed to list versions for com.razorpay:checkout.
+279:      > Failed to list versions for com.razorpay:checkout.
+289:BUILD FAILED in 1m 31s
+291:Gradle task bundleRelease failed with exit code 1
+
+---- last 120 lines ----
+[=============                          ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/meta
+[=============                          ] 33% Unzipping... android-ndk-r28c/shad
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/tool
+[=============                          ] 34% Unzipping... android-ndk-r28c/tool
+[=============                          ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 36% Unzipping... android-ndk-r28c/tool
+[==============                         ] 37% Unzipping... android-ndk-r28c/tool
+[===============                        ] 38% Unzipping... android-ndk-r28c/tool
+[===============                        ] 39% Unzipping... android-ndk-r28c/tool
+[===============                        ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 41% Unzipping... android-ndk-r28c/tool
+[================                       ] 42% Unzipping... android-ndk-r28c/tool
+[=================                      ] 43% Unzipping... android-ndk-r28c/tool
+[=================                      ] 44% Unzipping... android-ndk-r28c/tool
+[=================                      ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 46% Unzipping... android-ndk-r28c/tool
+[==================                     ] 47% Unzipping... android-ndk-r28c/tool
+[===================                    ] 48% Unzipping... android-ndk-r28c/tool
+[===================                    ] 49% Unzipping... android-ndk-r28c/tool
+[===================                    ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 51% Unzipping... android-ndk-r28c/tool
+[====================                   ] 52% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+[=======================================] 100% Unzipping... android-ndk-r28c/CHA
+
+Checking the license for package Android SDK Platform 33 in /usr/local/lib/android/sdk/licenses
+License for package Android SDK Platform 33 accepted.
+Preparing "Install Android SDK Platform 33 (revision 3)".
+"Install Android SDK Platform 33 (revision 3)" ready.
+Installing Android SDK Platform 33 in /usr/local/lib/android/sdk/platforms/android-33
+"Install Android SDK Platform 33 (revision 3)" complete.
+"Install Android SDK Platform 33 (revision 3)" finished.
+[=========                              ] 25%                                   
+[=========                              ] 25% Fetch remote repository...        
+[=======================================] 100% Fetch remote repository...       
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mapReleaseSourceSetPaths'.
+> Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+   > Could not resolve com.razorpay:checkout:1.6.+.
+     Required by:
+         project :app > project :razorpay_flutter
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+      > Failed to list versions for com.razorpay:checkout.
+         > Unable to load Maven meta-data from https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml.
+            > Could not HEAD 'https://repo.maven.apache.org/maven2/com/razorpay/checkout/maven-metadata.xml'. Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 31s
+Running Gradle task 'bundleRelease'...                             91.9s
+Gradle task bundleRelease failed with exit code 1

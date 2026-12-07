@@ -19,3 +19,4 @@ APK apksigner verify:
 
 FINAL: PASS
 release: https://github.com/Mr-argha-das/wecare-app/releases/tag/build-12
+release: n/a

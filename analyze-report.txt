@@ -1,5 +1,6 @@
 Analyzing wecare-app...                                         
 
+   info • Dangling library doc comment. Add a 'library' directive after the library comment • lib/config/feature_flags.dart:3:1 • dangling_library_doc_comments
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/core/utils/app_access.dart:21:9 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/core/utils/app_access.dart:24:9 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/core/utils/app_access.dart:27:9 • avoid_print
@@ -53,18 +54,18 @@ warning • The value of the local variable 'icon' isn't used. Try removing the 
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/attendance.dart:243:45 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/attendance.dart:340:24 • deprecated_member_use
 warning • The declaration '_AttendanceTile' isn't referenced. Try removing the declaration of '_AttendanceTile' • lib/features/duty/attendance.dart:369:7 • unused_element
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/dashboard_page.dart:99:40 • use_build_context_synchronously
-warning • The declaration '_logout' isn't referenced. Try removing the declaration of '_logout' • lib/features/duty/dashboard_page.dart:128:16 • unused_element
-   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/dashboard_page.dart:200:13 • avoid_print
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:308:33 • deprecated_member_use
-warning • The declaration '_InfoCard' isn't referenced. Try removing the declaration of '_InfoCard' • lib/features/duty/dashboard_page.dart:355:7 • unused_element
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:374:27 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:376:46 • deprecated_member_use
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/dashboard_page.dart:104:40 • use_build_context_synchronously
+warning • The declaration '_logout' isn't referenced. Try removing the declaration of '_logout' • lib/features/duty/dashboard_page.dart:133:16 • unused_element
+   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/dashboard_page.dart:205:13 • avoid_print
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:313:33 • deprecated_member_use
+warning • The declaration '_InfoCard' isn't referenced. Try removing the declaration of '_InfoCard' • lib/features/duty/dashboard_page.dart:360:7 • unused_element
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:379:27 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:381:46 • deprecated_member_use
    info • The file name 'mainLangChang.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style • lib/features/duty/lang/mainLangChang.dart:1:1 • file_names
    info • The file name 'pataintLanChang.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style • lib/features/duty/lang/pataintLanChang.dart:1:1 • file_names
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/nurse_consent_page.dart:113:28 • use_build_context_synchronously
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/nurse_consent_page.dart:127:9 • use_build_context_synchronously
-warning • The declaration '_pickSingle' isn't referenced. Try removing the declaration of '_pickSingle' • lib/features/duty/nurse_consent_page.dart:218:17 • unused_element
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/nurse_consent_page.dart:118:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/nurse_consent_page.dart:146:9 • use_build_context_synchronously
+warning • The declaration '_pickSingle' isn't referenced. Try removing the declaration of '_pickSingle' • lib/features/duty/nurse_consent_page.dart:237:17 • unused_element
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/nurse_profile.dart:32:7 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/nurse_profile.dart:38:7 • avoid_print
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/nurse_profile.dart:133:7 • avoid_print
@@ -103,13 +104,13 @@ warning • The declaration '_previousVitalsDropdown' isn't referenced. Try remo
    info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement • lib/features/pataint/myComplaint.page.dart:143:17 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/pataint/myComplaint.page.dart:231:33 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/pataint/myComplaint.page.dart:248:45 • deprecated_member_use
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:313:9 • use_build_context_synchronously
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:327:28 • use_build_context_synchronously
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:335:9 • use_build_context_synchronously
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/pataint/patain.profile.dart:383:56 • deprecated_member_use
-   info • Unnecessary use of multiple underscores. Try using '_' • lib/features/pataint/patain.profile.dart:400:35 • unnecessary_underscores
-   info • Unnecessary use of multiple underscores. Try using '_' • lib/features/pataint/patain.profile.dart:400:39 • unnecessary_underscores
-   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/pataint/patain.profile.dart:604:9 • avoid_print
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:323:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:337:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/pataint/patain.profile.dart:345:9 • use_build_context_synchronously
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/pataint/patain.profile.dart:393:56 • deprecated_member_use
+   info • Unnecessary use of multiple underscores. Try using '_' • lib/features/pataint/patain.profile.dart:410:35 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores. Try using '_' • lib/features/pataint/patain.profile.dart:410:39 • unnecessary_underscores
+   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/pataint/patain.profile.dart:614:9 • avoid_print
    info • The import of 'package:flutter/cupertino.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive • lib/features/pataint/patient_update_profile_page.dart:2:8 • unnecessary_import
 warning • Unused import: 'package:healthcare/features/auth/nurse_update_password_page.dart'. Try removing the import directive • lib/features/pataint/patient_update_profile_page.dart:8:8 • unused_import
    info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/pataint/patient_update_profile_page.dart:62:7 • avoid_print
@@ -134,7 +135,7 @@ warning • The value of the local variable 'color' isn't used. Try removing the
    info • Unnecessary use of multiple underscores. Try using '_' • lib/features/staff/staff_profile_page.dart:261:41 • unnecessary_underscores
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/staff/staff_profile_page.dart:345:48 • deprecated_member_use
 
-133 issues found. (ran in 8.1s)
+134 issues found. (ran in 8.1s)
 
 ---- summary ----
 exit code : 1
