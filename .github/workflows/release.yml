@@ -434,14 +434,28 @@ jobs:
         if: steps.cfg.outputs.aab == 'true'
         run: |
           set +e
-          flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
-            | tee build-aab.log
-          code=${PIPESTATUS[0]}
+          # Maven dependency resolution (jaise com.razorpay:checkout) kabhi
+          # kabhi transient network error deta hai. 3 tak retry karte hain.
+          code=1
+          for attempt in 1 2 3; do
+            echo "::group::AAB build attempt $attempt"
+            flutter build appbundle --release ${{ steps.version.outputs.flags }} 2>&1 \
+              | tee build-aab.log
+            code=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            [ "$code" = "0" ] && break
+            if grep -qEi "Failed to list versions|Could not resolve|Could not GET|Connection (timed out|reset)|Read timed out" build-aab.log; then
+              echo "Transient dependency error - attempt $attempt, retrying in 20s"
+              sleep 20
+              continue
+            fi
+            break
+          done
           if [ "$code" != "0" ]; then
             {
               echo "==== AAB BUILD FAILED (exit $code) ===="
               echo
-              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong|Could not (resolve|GET|find)|maven-metadata" \
                 build-aab.log | tail -80
               echo
               echo "---- last 120 lines ----"
@@ -454,14 +468,28 @@ jobs:
         if: steps.cfg.outputs.apk == 'true'
         run: |
           set +e
-          flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
-            | tee build-apk.log
-          code=${PIPESTATUS[0]}
+          # Maven dependency resolution (jaise com.razorpay:checkout) kabhi
+          # kabhi transient network error deta hai. 3 tak retry karte hain.
+          code=1
+          for attempt in 1 2 3; do
+            echo "::group::APK build attempt $attempt"
+            flutter build apk --release ${{ steps.version.outputs.flags }} 2>&1 \
+              | tee build-apk.log
+            code=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            [ "$code" = "0" ] && break
+            if grep -qEi "Failed to list versions|Could not resolve|Could not GET|Connection (timed out|reset)|Read timed out" build-apk.log; then
+              echo "Transient dependency error - attempt $attempt, retrying in 20s"
+              sleep 20
+              continue
+            fi
+            break
+          done
           if [ "$code" != "0" ]; then
             {
               echo "==== APK BUILD FAILED (exit $code) ===="
               echo
-              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong" \
+              grep -nEi "error|exception|failed|FAILURE|Caused by|what went wrong|Could not (resolve|GET|find)|maven-metadata" \
                 build-apk.log | tail -80
               echo
               echo "---- last 120 lines ----"
