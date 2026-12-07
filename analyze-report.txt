@@ -53,12 +53,13 @@ warning • The value of the local variable 'icon' isn't used. Try removing the 
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/attendance.dart:243:45 • deprecated_member_use
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/attendance.dart:340:24 • deprecated_member_use
 warning • The declaration '_AttendanceTile' isn't referenced. Try removing the declaration of '_AttendanceTile' • lib/features/duty/attendance.dart:369:7 • unused_element
-   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/dashboard_page.dart:98:40 • use_build_context_synchronously
-warning • The declaration '_logout' isn't referenced. Try removing the declaration of '_logout' • lib/features/duty/dashboard_page.dart:127:16 • unused_element
-   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/dashboard_page.dart:194:13 • avoid_print
-warning • The declaration '_InfoCard' isn't referenced. Try removing the declaration of '_InfoCard' • lib/features/duty/dashboard_page.dart:310:7 • unused_element
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:329:27 • deprecated_member_use
-   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:331:46 • deprecated_member_use
+   info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/dashboard_page.dart:99:40 • use_build_context_synchronously
+warning • The declaration '_logout' isn't referenced. Try removing the declaration of '_logout' • lib/features/duty/dashboard_page.dart:128:16 • unused_element
+   info • Don't invoke 'print' in production code. Try using a logging framework • lib/features/duty/dashboard_page.dart:200:13 • avoid_print
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:308:33 • deprecated_member_use
+warning • The declaration '_InfoCard' isn't referenced. Try removing the declaration of '_InfoCard' • lib/features/duty/dashboard_page.dart:355:7 • unused_element
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:374:27 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/duty/dashboard_page.dart:376:46 • deprecated_member_use
    info • The file name 'mainLangChang.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style • lib/features/duty/lang/mainLangChang.dart:1:1 • file_names
    info • The file name 'pataintLanChang.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style • lib/features/duty/lang/pataintLanChang.dart:1:1 • file_names
    info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/features/duty/nurse_consent_page.dart:113:28 • use_build_context_synchronously
@@ -133,7 +134,7 @@ warning • The value of the local variable 'color' isn't used. Try removing the
    info • Unnecessary use of multiple underscores. Try using '_' • lib/features/staff/staff_profile_page.dart:261:41 • unnecessary_underscores
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/staff/staff_profile_page.dart:345:48 • deprecated_member_use
 
-132 issues found. (ran in 9.8s)
+133 issues found. (ran in 9.6s)
 
 ---- summary ----
 exit code : 1
