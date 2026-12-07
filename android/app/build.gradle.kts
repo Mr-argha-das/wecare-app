@@ -97,6 +97,24 @@ android {
         resolutionStrategy {
             force("androidx.core:core:1.13.1")
             force("androidx.core:core-ktx:1.13.1")
+
+            /* -------------------------------------------------------
+               razorpay_flutter plugin "com.razorpay:checkout:1.6.+"
+               maangta hai. Dynamic version ki wajah se Gradle ko har
+               build me maven-metadata.xml fetch karna padta tha, aur
+               Maven Central CI runners ko HTTP 429 (Too Many Requests)
+               de raha tha -> build fail.
+
+               Exact version pin karne se metadata listing ki zaroorat
+               hi nahi rehti, sirf POM/AAR direct download hota hai.
+               1.6.41 = latest release (maven-metadata se verified).
+               ------------------------------------------------------- */
+            force("com.razorpay:checkout:1.6.41")
+
+            // Dynamic versions ko cache karo taaki baar baar network
+            // par na jaana pade.
+            cacheDynamicVersionsFor(24, "hours")
+            cacheChangingModulesFor(24, "hours")
         }
     }
 }
