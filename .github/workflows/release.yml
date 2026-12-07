@@ -484,6 +484,7 @@ jobs:
       - name: Prove APK contains face-attendance code
         run: |
           set +e
+          : > apk-proof.txt
           apk=$(ls build/app/outputs/flutter-apk/app-release.apk 2>/dev/null | head -1)
           if [ -z "$apk" ]; then
             echo "APK nahi mila, skip"; exit 0
@@ -497,19 +498,19 @@ jobs:
             echo "apk : $(basename "$apk")"
             echo "so  : ${so:-NOT FOUND}"
             echo ""
-          } >> signing-report.txt
+          } >> apk-proof.txt
 
           pv=$(grep -m1 '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//')
           label="v${pv%%+*} (${pv##*+})"
-          echo "expected badge label: $label" >> signing-report.txt
-          echo "" >> signing-report.txt
+          echo "expected badge label: $label" >> apk-proof.txt
+          echo "" >> apk-proof.txt
 
           # label check sirf informational hai (compiler string-folding par
           # depend karta hai), fail isi par nahi hona chahiye
           if [ -n "$so" ] && grep -qa -- "$label" "$so"; then
-            echo "  FOUND    : badge label $label" >> signing-report.txt
+            echo "  FOUND    : badge label $label" >> apk-proof.txt
           else
-            echo "  (info)   : badge label $label binary me literal nahi mila" >> signing-report.txt
+            echo "  (info)   : badge label $label binary me literal nahi mila" >> apk-proof.txt
           fi
 
           missing=0
@@ -520,20 +521,20 @@ jobs:
             "/nurse/face/status"
           do
             if [ -n "$so" ] && grep -qa -- "$needle" "$so"; then
-              echo "  FOUND    : $needle" >> signing-report.txt
+              echo "  FOUND    : $needle" >> apk-proof.txt
             else
-              echo "  MISSING  : $needle" >> signing-report.txt
+              echo "  MISSING  : $needle" >> apk-proof.txt
               missing=$((missing+1))
             fi
           done
 
-          echo "" >> signing-report.txt
+          echo "" >> apk-proof.txt
           if [ "$missing" -gt 0 ]; then
-            echo "APK PROOF: FAIL ($missing strings missing)" >> signing-report.txt
+            echo "APK PROOF: FAIL ($missing strings missing)" >> apk-proof.txt
             echo "::error::APK me face-attendance code nahi mila ($missing strings missing)"
             exit 1
           fi
-          echo "APK PROOF: PASS - face attendance code APK ke andar maujood hai" >> signing-report.txt
+          echo "APK PROOF: PASS - face attendance code APK ke andar maujood hai" >> apk-proof.txt
           exit 0
 
       - name: Verify signature (debug-signed build ko reject karo)
@@ -690,7 +691,7 @@ jobs:
             echo "release: ${RELEASE_URL:-n/a}" >> signing-report.txt
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in signing-report.txt analyze-report.txt build-error.txt; do
+          for f in signing-report.txt analyze-report.txt apk-proof.txt build-error.txt; do
             [ -f "$f" ] && git add -f "$f"
           done
           git diff --staged --quiet && exit 0
