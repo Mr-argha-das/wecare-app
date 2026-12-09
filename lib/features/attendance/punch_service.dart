@@ -90,6 +90,10 @@ Future<PunchOutcome> runPunchFlow(
 }
 
 /// GPS location nikalo - saari permission problems ke saaf messages ke saath.
+/// Isse zyada kharab accuracy matlab coarse / approximate location.
+/// Precise GPS indoor bhi aam taur par 10-100 m deta hai.
+const double _kMaxAcceptableAccuracyMeters = 1000;
+
 Future<Position> resolveCurrentPosition() async {
   final serviceOn = await Geolocator.isLocationServiceEnabled();
   if (!serviceOn) {
@@ -115,9 +119,24 @@ Future<Position> resolveCurrentPosition() async {
   }
 
   try {
-    return await Geolocator.getCurrentPosition(
+    final pos = await Geolocator.getCurrentPosition(
       desiredAccuracy: LocationAccuracy.high,
     ).timeout(const Duration(seconds: 25));
+
+    // Android 12+ par user "Approximate" location de sakta hai. Us case me
+    // accuracy kai kilometre hoti hai aur backend ka distance check fail
+    // ho jaata hai - lekin error "aap duty location se door hain" jaisa
+    // aata hai, jisse asli wajah samajh nahi aati. Isliye yahin saaf
+    // message de dete hain.
+    if (pos.accuracy > _kMaxAcceptableAccuracyMeters) {
+      throw const PunchFlowException(
+        'Location sirf approximate mil rahi hai, isliye attendance mark '
+        'nahi ho sakti.\n\nSettings > Apps > Wecare360 > Permissions > '
+        'Location me "Precise location" / "Sahi location" on karein.',
+      );
+    }
+
+    return pos;
   } on TimeoutException {
     // Last known location se kaam chala lo.
     final last = await Geolocator.getLastKnownPosition();
