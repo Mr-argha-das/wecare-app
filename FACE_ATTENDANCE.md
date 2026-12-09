@@ -97,6 +97,27 @@ Backend ka Hindi message **jaisa hai waisa hi** snackbar me dikhta hai. 401 par 
 
 ---
 
+
+### ⚠️ v1.3.1 me thik kiya gaya GPS blocker (build #16)
+
+`AndroidManifest.xml` me sirf `ACCESS_FINE_LOCATION` tha. Android 12 (API 31)
+se agar **sirf** FINE maanga jaaye to system poori request **ignore** kar deta
+hai aur **dono** permissions deny ho jaati hain:
+
+```
+ACCESS_FINE_LOCATION must be requested with ACCESS_COARSE_LOCATION
+```
+
+Iska matlab Android 12+ phones par punch ki GPS step hamesha
+*"Location permission ke bina attendance nahi ho sakti"* par ruk jaati.
+Ab dono permissions declare hain.
+
+Saath me: user "Approximate" location chune to accuracy kai km hoti hai aur
+backend ka distance check confusing error deta. Ab app khud `accuracy > 1000 m`
+par saaf message deta hai ki **Precise location** on karein.
+
+---
+
 ## 3. Security
 
 - Base64 image **kabhi log nahi hoti**. Iske liye naya `ApiClient.postNoLog()` banaya gaya jo sirf `POST <path> -> <status>` print karta hai — na request body, na response body.

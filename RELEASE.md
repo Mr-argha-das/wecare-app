@@ -15,21 +15,21 @@ Play Store ke liye **signed AAB / APK** GitHub Actions se banane ka tarika.
 
 > ### 🟢 Install hua ya nahi, 2 second me check karein
 > App khol kar dashboard ke **neeche-daayein corner** me dekhiye. Wahan chhota sa
-> **`v1.3.0 (14)`** badge hona chahiye.
+> **`v1.3.1 (15)`** badge hona chahiye.
 > **Badge nazar nahi aaya = naya APK install hi nahi hua**, phone purana app chala raha hai.
 >
 > Aisa ho to: **Settings → Apps → Wecare360 → Uninstall** karein, phir APK dobara install karein.
 > Play Store wali copy ke upar ye APK install nahi hoga (signature alag hai) — Android
 > chupchap *"App not installed"* de kar ruk jaata hai.
 
-**[Build #15 — v1.3.0 (versionCode 14)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-15)** — *free signup + face attendance wala build*
+**[Build #16 — v1.3.1 (versionCode 15)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-16)** — *free signup + face attendance wala build*
 
 | File | Size | Kya karein |
 |---|---|---|
-| [`wecare-1.3.0-14-run15.aab`](https://github.com/Mr-argha-das/wecare-app/releases/download/build-15/wecare-1.3.0-14-run15.aab) | 60 MB | **Play Console me upload karein** |
-| [`wecare-1.3.0-14-run15.apk`](https://github.com/Mr-argha-das/wecare-app/releases/download/build-15/wecare-1.3.0-14-run15.apk) | 63 MB | Phone me direct install / testing |
+| [`wecare-1.3.1-15-run16.aab`](https://github.com/Mr-argha-das/wecare-app/releases/download/build-16/wecare-1.3.1-15-run16.aab) | 60 MB | **Play Console me upload karein** |
+| [`wecare-1.3.1-15-run16.apk`](https://github.com/Mr-argha-das/wecare-app/releases/download/build-16/wecare-1.3.1-15-run16.apk) | 63 MB | Phone me direct install / testing |
 
-<sub>Purani builds: [build-12 — v1.2.2 (code 13)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-12) · [build-10 — v1.2.1 (code 12)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-10) · [build-6 — v1.2.0 (code 11)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-6) · [build-5 — v1.1.0 (code 10)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-5) · [build-4 — v1.0.9 (code 9)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-4)</sub>
+<sub>Purani builds: [build-15 — v1.3.0 (code 14)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-15) · [build-12 — v1.2.2 (code 13)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-12) · [build-10 — v1.2.1 (code 12)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-10) · [build-6 — v1.2.0 (code 11)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-6) · [build-5 — v1.1.0 (code 10)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-5) · [build-4 — v1.0.9 (code 9)](https://github.com/Mr-argha-das/wecare-app/releases/tag/build-4)</sub>
 
 <sub>Is build me naya kya hai: **face attendance** — dekhein [`FACE_ATTENDANCE.md`](FACE_ATTENDANCE.md)</sub>
 
@@ -54,7 +54,7 @@ FINAL: PASS
 
 ### versionCode
 
-`pubspec.yaml` me `version: 1.3.0+14` hai, yaani **versionName 1.3.0 / versionCode 14**.
+`pubspec.yaml` me `version: 1.3.1+15` hai, yaani **versionName 1.3.1 / versionCode 15**.
 Play Store har naye upload ke liye pichhle se **bada** versionCode maangta hai —
 agli baar `pubspec.yaml` me version badha dein, ya `build_number` input use karein.
 
