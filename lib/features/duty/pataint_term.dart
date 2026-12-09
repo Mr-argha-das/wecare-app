@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:healthcare/core/theme/app_theme.dart';
 import 'package:healthcare/features/duty/lang/mainLangChang.dart';
+import 'package:healthcare/config/feature_flags.dart';
+import 'package:healthcare/features/pataint/patain.profile.dart';
 import 'package:healthcare/features/payment/payment_verification_page.dart';
 import 'package:healthcare/services/razorpay_service.dart';
 import 'package:image_picker/image_picker.dart';
@@ -73,6 +75,18 @@ class _PataintTermCondiationState extends State<PataintTermCondiation> {
     if (agreed == false) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Accept the term & conditions")),
+      );
+      return;
+    }
+
+    // 🆓 Free mode: terms accept karne ke liye payment nahi chahiye.
+    if (!kRequireOnboardingPayment) {
+      log("Free mode: patient fee skipped");
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const PataintProfilePage()),
+        (_) => false,
       );
       return;
     }
@@ -368,7 +382,7 @@ class _PataintTermCondiationState extends State<PataintTermCondiation> {
                       ),
                     )
                   : const Text(
-                      "Pay ₹199 & Accept",
+                      kRequireOnboardingPayment ? "Pay \u20b9199 & Accept" : "Accept & Continue",
                       style: TextStyle(
                         fontSize: 17,
                         color: Colors.white,

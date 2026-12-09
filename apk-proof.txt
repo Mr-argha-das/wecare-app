@@ -1,0 +1,16 @@
+
+==== APK CONTENT PROOF ====
+apk : app-release.apk
+so  : /tmp/apkx/lib/arm64-v8a/libapp.so
+
+expected badge label: v1.3.1 (15)
+
+  FOUND    : badge label v1.3.1 (15)
+  FOUND    : Face enroll karein
+  FOUND    : /nurse/face/punch
+  FOUND    : /nurse/face/enroll
+  FOUND    : /nurse/face/status
+  FOUND    : /nurse/self-signup
+  FOUND    : Apply for Job
+
+APK PROOF: PASS - face attendance code APK ke andar maujood hai

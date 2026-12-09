@@ -4,6 +4,9 @@ import 'package:healthcare/core/network/api_client.dart';
 import 'package:healthcare/core/storage/token_storage.dart';
 import 'package:healthcare/core/storage/payment_storage.dart';
 import 'package:healthcare/core/theme/app_theme.dart';
+import 'package:healthcare/features/attendance/attendance_card.dart';
+import 'package:healthcare/core/app_build_info.dart';
+import 'package:healthcare/config/feature_flags.dart';
 import 'package:healthcare/features/duty/nurse_profile.dart';
 import 'package:healthcare/features/payment/payment_verification_page.dart';
 
@@ -23,6 +26,9 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   Future<Map<String, dynamic>>? _dashboardFuture;
   bool _checkingConsent = true;
+
+  /// Pull-to-refresh par attendance card ko bhi dobara load karwane ke liye.
+  int _attendanceTick = 0;
 
   @override
   void initState() {
@@ -46,7 +52,11 @@ class _DashboardPageState extends State<DashboardPage> {
     ============================== */
       final res = await ApiClient.get("/nurse/profile/me/json");
 
-      final payment = await ApiClient.get("/payments/my-status");
+      // 💸 Free mode: payment status check hi nahi karte, nurse seedha
+      // dashboard par aa jaata hai.
+      final dynamic payment = kRequireOnboardingPayment
+          ? await ApiClient.get("/payments/my-status")
+          : <String, dynamic>{"paid": true};
       if (payment["paid"] != true) {
         final nurseId = res["nurse"]["id"]?.toString();
         final orderId = payment["order_id"]?.toString();
@@ -165,7 +175,12 @@ class _DashboardPageState extends State<DashboardPage> {
     return Scaffold(
       backgroundColor: AppTheme.primarylight,
       body: SafeArea(
-        child: FutureBuilder<Map<String, dynamic>>(
+        // Stack isliye: build badge ko FutureBuilder ke BAHAR rakha hai,
+        // taaki loading / error / success - teeno states me dikhe.
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: FutureBuilder<Map<String, dynamic>>(
           future: _dashboardFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
@@ -193,6 +208,7 @@ class _DashboardPageState extends State<DashboardPage> {
               onRefresh: () async {
                 setState(() {
                   _dashboardFuture = DashboardService.fetchDashboard();
+                  _attendanceTick++;
                 });
               },
               child: CustomScrollView(
@@ -230,6 +246,16 @@ class _DashboardPageState extends State<DashboardPage> {
                     ),
                   ),
 
+                  /// 🙂 FACE ATTENDANCE
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                      child: AttendanceCard(
+                        key: ValueKey('attendance-$_attendanceTick'),
+                      ),
+                    ),
+                  ),
+
                   /// 📍 TODAY VISITS
                   _Section(
                     title: "Today's Visits",
@@ -257,6 +283,45 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             );
           },
+              ),
+            ),
+
+            /// 🏷️ BUILD BADGE - kaun sa version chal raha hai
+            const Positioned(right: 10, bottom: 6, child: _BuildBadge()),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// ================= BUILD BADGE =================
+///
+/// Chhota sa version chip. Agar ye nazar nahi aa raha, to phone par
+/// purana APK chal raha hai - naya install nahi hua.
+class _BuildBadge extends StatelessWidget {
+  const _BuildBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Opacity(
+        opacity: 0.55,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.45),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            kAppBuildLabel,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.2,
+            ),
+          ),
         ),
       ),
     );
