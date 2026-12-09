@@ -3,9 +3,9 @@
 apk : app-release.apk
 so  : /tmp/apkx/lib/arm64-v8a/libapp.so
 
-expected badge label: v1.3.0 (14)
+expected badge label: v1.3.1 (15)
 
-  FOUND    : badge label v1.3.0 (14)
+  FOUND    : badge label v1.3.1 (15)
   FOUND    : Face enroll karein
   FOUND    : /nurse/face/punch
   FOUND    : /nurse/face/enroll
