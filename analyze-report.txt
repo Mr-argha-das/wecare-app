@@ -135,7 +135,7 @@ warning • The value of the local variable 'color' isn't used. Try removing the
    info • Unnecessary use of multiple underscores. Try using '_' • lib/features/staff/staff_profile_page.dart:261:41 • unnecessary_underscores
    info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement • lib/features/staff/staff_profile_page.dart:345:48 • deprecated_member_use
 
-134 issues found. (ran in 10.4s)
+134 issues found. (ran in 9.6s)
 
 ---- summary ----
 exit code : 1

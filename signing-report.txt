@@ -1,5 +1,5 @@
-=== Signing report - run 16 - 2026-12-09T07:07:29Z ===
-commit: 6c14f8e7e867f269481efde3eb2f95c108ca4d24
+=== Signing report - run 17 - 2026-12-11T17:14:45Z ===
+commit: 9290a612f56788f5cbe5fc609ef32cc0bdf608d5
 
 KEYSTORE expected signer
   owner : CN=Das, OU=das, O=das, L=Jaipur, ST=Rajsthan, C=91
@@ -18,4 +18,4 @@ APK apksigner verify:
   V2 Signer: certificate SHA-256 digest: 13d423187259f55a9b6221da4e197e57ce2cc0e5292fb843e51405573d152d00
 
 FINAL: PASS
-release: https://github.com/Mr-argha-das/wecare-app/releases/tag/build-16
+release: https://github.com/Mr-argha-das/wecare-app/releases/tag/build-17
