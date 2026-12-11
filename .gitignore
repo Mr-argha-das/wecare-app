@@ -58,3 +58,8 @@ key.properties
 build-error.txt
 build-aab.log
 build-apk.log
+
+# Database dumps - NEVER commit (patient data)
+db-backup/dumps/
+*.archive.gz
+*.json.gz
