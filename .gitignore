@@ -63,3 +63,6 @@ build-apk.log
 db-backup/dumps/
 *.archive.gz
 *.json.gz
+
+# Mongo credentials file - NEVER commit
+db-backup/mongo.env

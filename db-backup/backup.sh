@@ -22,6 +22,18 @@ STAMP="$(date +%Y%m%d-%H%M)"
 OUT_FILE="$OUT_DIR/${DB_NAME}-${STAMP}.archive.gz"
 
 # ---------------------------------------------------------------- URI
+# Password ko command line par likhne se wo ~/.bash_history me save ho
+# jaata hai. Behtar: ek file banayein jise sirf aap padh sakein.
+#
+#     printf 'MONGO_URI=mongodb+srv://USER:PASS@HOST\n' > mongo.env
+#     chmod 600 mongo.env
+#
+# Script usse apne aap utha legi.
+if [ -z "${MONGO_URI:-}" ] && [ -f "$(dirname "$0")/mongo.env" ]; then
+  # shellcheck disable=SC1090
+  set -a; . "$(dirname "$0")/mongo.env"; set +a
+fi
+
 if [ -z "${MONGO_URI:-}" ]; then
   echo "ERROR: MONGO_URI set nahi hai."
   echo

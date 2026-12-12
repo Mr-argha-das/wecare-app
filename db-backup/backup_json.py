@@ -34,6 +34,22 @@ except ImportError:
 
 DB_NAME = os.environ.get("DB_NAME", "hms_db10")
 OUT_DIR = os.environ.get("OUT_DIR", os.path.join(os.getcwd(), "dumps"))
+def _load_env_file():
+    """mongo.env se MONGO_URI utha lo, taki password shell history me na jaye."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mongo.env")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
 URI = os.environ.get("MONGO_URI")
 
 if not URI:

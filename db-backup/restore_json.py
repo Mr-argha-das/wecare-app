@@ -29,6 +29,22 @@ path = sys.argv[1]
 if not os.path.isfile(path):
     sys.exit(f"ERROR: file nahi mili: {path}")
 
+def _load_env_file():
+    """mongo.env se MONGO_URI utha lo, taki password shell history me na jaye."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mongo.env")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
 URI = os.environ.get("MONGO_URI")
 if not URI:
     sys.exit("ERROR: MONGO_URI set nahi hai.")

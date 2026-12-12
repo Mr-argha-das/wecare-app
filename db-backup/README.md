@@ -49,6 +49,55 @@ Aadhaar documents, phone numbers.
 
 ---
 
+---
+
+## Server par ye scripts kaise laayein
+
+SSH karke server par jayein, phir **copy-paste**:
+
+```bash
+mkdir -p ~/db-backup && cd ~/db-backup
+
+BASE="https://raw.githubusercontent.com/Mr-argha-das/wecare-app/arena/ed1f36ce-wecare-app/db-backup"
+for f in backup.sh restore.sh backup_json.py restore_json.py README.md; do
+  curl -fsSL "$BASE/$f" -o "$f"
+done
+
+chmod +x backup.sh restore.sh
+ls -la
+```
+
+Repo public hai, isliye koi login/token nahi chahiye.
+
+### Credentials ko history se bachayein
+
+Password seedha command me likhne par wo `~/.bash_history` me save ho jaata hai.
+Isliye ek file bana lein:
+
+```bash
+cd ~/db-backup
+printf 'MONGO_URI=mongodb+srv://USER:PASS@data.yycywiw.mongodb.net\n' > mongo.env
+chmod 600 mongo.env
+```
+
+Scripts isse apne aap padh leti hain — ab bas:
+
+```bash
+./backup.sh
+```
+
+File ban jayegi: `~/db-backup/dumps/hms_db10-YYYYMMDD-HHMM.archive.gz`
+
+### File ko apne laptop par laana
+
+Server se nikaalne ke liye, **apne laptop** se chalayein (server par nahi):
+
+```bash
+scp user@YOUR_SERVER_IP:~/db-backup/dumps/hms_db10-*.archive.gz .
+```
+
+---
+
 ## Backup lena
 
 ### Tareeka 1 — `mongodump` (recommended, sabse pakka)
@@ -57,6 +106,7 @@ Aadhaar documents, phone numbers.
 cd db-backup
 chmod +x backup.sh restore.sh
 
+# ya to mongo.env banayein (upar dekhein), ya:
 export MONGO_URI='mongodb+srv://USER:PASS@data.yycywiw.mongodb.net'
 ./backup.sh
 ```
