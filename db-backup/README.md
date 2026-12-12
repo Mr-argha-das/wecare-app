@@ -280,6 +280,79 @@ sudo ufw delete allow 8899/tcp
 
 ---
 
+### 🚑 `--serve` ka link khul hi nahi raha?
+
+Ek command sab jaanch leti hai:
+
+```bash
+python3 download_backup.py --diag
+```
+
+Wo batayegi backup file hai ya nahi, server ka IP public hai ya private,
+port khaali hai ya nahi, aur ufw/firewalld ki haalat kya hai.
+
+Wajah lagbhag hamesha in 3 me se ek hoti hai:
+
+**1. Link me private IP aa gaya** — `10.x`, `172.16–31.x`, `192.168.x`,
+`169.254.x` se shuru hone wala IP internet se **kabhi** nahi khulta. Ye tab
+hota hai jab server NAT ke peeche ho (AWS, GCP, kai VPS). Hosting panel me
+jo IP likha hai wahi daalein:
+
+```bash
+python3 download_backup.py --serve --host-ip 31.97.x.x
+```
+
+Script khud bhi warning deti hai: `⚠️ Ye PRIVATE IP hai`.
+
+**2. Hosting ka firewall** — server ke andar `ufw allow` kar dene se kaam
+nahi chalta, hosting company alag se bahar block karti hai:
+
+| Hosting | Kahan allow karein |
+|---|---|
+| AWS | EC2 → Security Groups → Inbound rules |
+| DigitalOcean | Networking → Firewalls |
+| Hostinger VPS | panel → Firewall |
+| Oracle Cloud | VCN → Security Lists → Ingress |
+
+Script ka output dekhein — agar `Server: ✅ andar se chal raha hai` likha hai
+to script bilkul theek hai, sirf traffic bahar se andar nahi aa pa raha.
+Ye bhi likha aayega agar 1 minute tak koi request hi nahi pahunchi.
+
+**3. Port pehle se use me hai** — script khud bata degi kaun baitha hai.
+Doosra port le lein: `--port 9123`
+
+---
+
+### 🔐 Firewall nahi khol sakte? SSH tunnel (ye hamesha chalta hai)
+
+Koi naya port kholna hi nahi padta — sirf SSH (port 22) chahiye, jo already
+khula hai.
+
+```bash
+python3 download_backup.py --tunnel     # poora tareeka print karegi
+```
+
+Chhota version:
+
+```bash
+# server par
+python3 download_backup.py --serve
+
+# laptop par NAYA terminal (chalta chhod dein, kuch print nahi hoga)
+ssh -N -L 8899:127.0.0.1:8899 ubuntu@SERVER_IP
+```
+
+Ab laptop ke browser me wahi link kholein, bas IP ki jagah `127.0.0.1`:
+
+```
+http://127.0.0.1:8899/<token>/hms_db10-20261005-113000.json.gz
+```
+
+> Agar SSH chal raha hai to `scp` (Tareeka 1) bhi chal jayega — wo isse
+> aasaan hai. Tunnel sirf tab chahiye jab browser se hi download karna ho.
+
+---
+
 ### Download ke baad verify zaroor karein
 
 File beech me kat jaaye to pata nahi chalta — restore ke waqt pata chalta hai.
