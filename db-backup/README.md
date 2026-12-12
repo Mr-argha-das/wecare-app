@@ -139,7 +139,8 @@ mkdir -p ~/db-backup && cd ~/db-backup
 
 BASE="https://raw.githubusercontent.com/Mr-argha-das/wecare-app/arena/ed1f36ce-wecare-app/db-backup"
 for f in backup.sh restore.sh backup_json.py restore_json.py \
-         mongo_uri.py server_backup.py reset_and_create_admin.py README.md; do
+         mongo_uri.py server_backup.py reset_and_create_admin.py \
+         download_backup.py README.md; do
   curl -fsSL "$BASE/$f" -o "$f"
 done
 
@@ -168,12 +169,162 @@ Scripts isse apne aap padh leti hain — ab bas:
 
 File ban jayegi: `~/db-backup/dumps/hms_db10-YYYYMMDD-HHMM.archive.gz`
 
-### File ko apne laptop par laana
+---
 
-Server se nikaalne ke liye, **apne laptop** se chalayein (server par nahi):
+## 📥 Backup ko laptop par download kaise karein
+
+Backup file **server par** banti hai. Use apne laptop par laane ke 3 tareeke hain.
+Pehle server par ye chalayein — ye khud bata dega ki file kahan hai aur exact
+command kya hai:
 
 ```bash
-scp user@YOUR_SERVER_IP:~/db-backup/dumps/hms_db10-*.archive.gz .
+cd ~/db-backup
+python3 download_backup.py
+```
+
+Output me aapko ye sab mil jayega — path, size, sha256, aur copy-paste command:
+
+```
+ 📦 BACKUP FILE
+ Path   : /home/ubuntu/db-backup/dumps/hms_db10-20261005-113000.json.gz
+ Size   : 14.82 MB
+ sha256 : 999d7de162a7d1a9...
+
+ 1️⃣  LAPTOP SE ye command chalayein (server par nahi!)
+     scp ubuntu@31.97.x.x:/home/ubuntu/db-backup/dumps/hms_db10-...json.gz .
+```
+
+Saari backups dekhni hain to: `python3 download_backup.py --list`
+
+---
+
+### Tareeka 1 — `scp` (sabse aasaan, kuch install nahi karna)
+
+Ye command **apne laptop** par chalayein, server par nahi. Laptop ka terminal
+kholein (Windows me PowerShell, Mac me Terminal):
+
+```bash
+scp ubuntu@YOUR_SERVER_IP:~/db-backup/dumps/hms_db10-*.json.gz .
+```
+
+File jis folder me aap khade hain wahin aa jayegi (`.` ka matlab "yahin").
+Desktop par chahiye to:
+
+```bash
+cd Desktop
+scp ubuntu@YOUR_SERVER_IP:~/db-backup/dumps/hms_db10-*.json.gz .
+```
+
+> Windows 10/11 me `scp` pehle se hota hai. Purana PuTTY use karte hain to
+> `scp` ki jagah `pscp` likh dein.
+
+File badi hai ya net beech me kat jaata hai? `rsync` use karein — ye ruk kar
+wahin se resume karta hai:
+
+```bash
+rsync -avP ubuntu@YOUR_SERVER_IP:~/db-backup/dumps/hms_db10-20261005-113000.json.gz .
+```
+
+---
+
+### Tareeka 2 — WinSCP / FileZilla (mouse se, command nahi)
+
+Agar terminal se comfortable nahi hain:
+
+| Setting | Value |
+|---|---|
+| Protocol | **SFTP** |
+| Host | aapka server IP |
+| Port | **22** |
+| Username | `ubuntu` / `root` (jo SSH me use karte hain) |
+| Password / Key | wahi jo SSH me lagta hai |
+
+Connect hone ke baad `~/db-backup/dumps/` folder me jaayein aur file ko drag
+karke apne laptop me daal lein. **Koi alag setup nahi chahiye** — SFTP wahi
+SSH port use karta hai jo already khula hai.
+
+---
+
+### Tareeka 3 — browser se, temporary link
+
+SSH se file nahi nikal pa rahi (jaise aap mobile par hain)? Server par:
+
+```bash
+cd ~/db-backup
+python3 download_backup.py --serve
+```
+
+Ye ek link deta hai:
+
+```
+   http://31.97.x.x:8899/S016DMCHjdm2cvE7aEvU4Q/hms_db10-20261005-113000.json.gz
+```
+
+Is link ko browser me kholein — download shuru. Safety ke liye:
+
+* Link me **random secret** hai, koi guess nahi kar sakta
+* **Ek baar poori file download hote hi link apne aap band** ho jaata hai
+* Warna 15 minute baad khud band (`--minutes 30` se badha sakte hain)
+* Galat link try karne par sirf 404 milta hai
+
+Port block hai to pehle khol lein, aur **kaam ke baad band kar dein**:
+
+```bash
+sudo ufw allow 8899/tcp
+# download ke baad:
+sudo ufw delete allow 8899/tcp
+```
+
+> ⚠️ Ye plain HTTP hai. Patient data ke liye Tareeka 1 ya 2 behtar hai.
+> Majboori me ye use karein to pehle `gpg -c` se encrypt kar lein (neeche).
+
+---
+
+### Download ke baad verify zaroor karein
+
+File beech me kat jaaye to pata nahi chalta — restore ke waqt pata chalta hai.
+Server par `download_backup.py` jo sha256 dikhata hai, wahi laptop par bhi
+aana chahiye:
+
+```bash
+# Mac / Linux
+shasum -a 256 hms_db10-20261005-113000.json.gz
+
+# Windows
+certutil -hashfile hms_db10-20261005-113000.json.gz SHA256
+```
+
+Aur file sahi-salaamat hai ya nahi, ye bhi check ho sakta hai:
+
+```bash
+gzip -t hms_db10-20261005-113000.json.gz && echo "file theek hai"
+```
+
+---
+
+### File bahut badi ho to
+
+```bash
+# server par 100 MB ke tukde karein
+cd ~/db-backup/dumps
+split -b 100M hms_db10-20261005-113000.json.gz part-
+
+# laptop par sab download karke jod dein
+cat part-* > hms_db10-20261005-113000.json.gz
+```
+
+---
+
+### Kahin aur bhejna ho to pehle encrypt karein
+
+Email, WhatsApp, Google Drive — kahin bhi bhejne se pehle:
+
+```bash
+gpg -c hms_db10-20261005-113000.json.gz      # password maangega
+# ab sirf .gpg file bhejein, password alag channel se batayein
+
+# kholne ke liye:
+gpg -d hms_db10-20261005-113000.json.gz.gpg > hms_db10-20261005-113000.json.gz
 ```
 
 ---
