@@ -51,6 +51,85 @@ Aadhaar documents, phone numbers.
 
 ---
 
+---
+
+## ⚡ Sabse aasaan tareeka (zero config)
+
+Ye do scripts backend ke `core/database.py` se **current database ka URL apne
+aap** nikaal leti hain — aapko password kahin likhna hi nahi padta.
+
+### 1. Backup — server par save
+
+```bash
+cd ~/db-backup
+python3 server_backup.py
+```
+
+→ `~/db-backup/dumps/hms_db10-YYYYMMDD-HHMMSS.json.gz` (file permissions `600`)
+
+Script backend ko in jagah dhoondhti hai: `~/fcm_hms`, `/var/www/fcm_hms`,
+`/opt/fcm_hms`, `/root/fcm_hms`, `/home/ubuntu/fcm_hms`, ya current folder.
+Kahin aur ho to:
+
+```bash
+BACKEND_DIR=/path/to/fcm_hms python3 server_backup.py
+```
+
+`mongodump` installed ho aur indexes bhi chahiye:
+```bash
+USE_MONGODUMP=yes python3 server_backup.py
+```
+
+### 2. Database clear + default admin
+
+> ⚠️ **Ye sab kuch delete kar deta hai.** Patients, nurses, visits, billing — sab.
+
+```bash
+ADMIN_PHONE=9876543210 ADMIN_PASSWORD='MeraPass@123' \
+  python3 reset_and_create_admin.py
+```
+
+Teen step chalte hain:
+
+| Step | Kya hota hai |
+|---|---|
+| 1 | **Backup** apne aap liya jaata hai. Fail hua to **kuch delete nahi hota**. |
+| 2 | Abhi ka data dikhaya jaata hai, phir aapko database ka naam (`hms_db10`) type karna padta hai |
+| 3 | Saare collections drop, phir ek **super admin** banta hai |
+
+Kuch na dein to admin details backend ke `core/config.py` se utha li jaati hain.
+
+Reset ke baad backend restart karein:
+```bash
+sudo systemctl restart <service-name>     # ya: pm2 restart <app>
+```
+
+### Admin ke baare me do zaroori baatein
+
+**1. Super admin = `admin_permissions` KHAALI.** Ye backend ka rule hai:
+```python
+def is_super_admin(user):
+    return user.role == "ADMIN" and not user.admin_permissions
+```
+Khaali list = **full access**. Agar usme kuch bhar diya, to admin *limited* ho
+jayega. Script khaali hi rakhti hai.
+
+**2. Password abhi PLAIN TEXT me save hota hai.** Kyunki backend ka login
+plain comparison karta hai:
+```python
+# routes/auth/auth.py
+if data.password != user.password_hash:      # <- hashing commented hai
+```
+`startup.py` me bhi `hash_password(...)` commented hai. Script isi ke hisaab se
+chalti hai, warna admin login hi nahi kar payega.
+
+Jab backend me hashing wapas on karein, tab:
+```bash
+HASH_PASSWORD=yes python3 reset_and_create_admin.py
+```
+
+---
+
 ## Server par ye scripts kaise laayein
 
 SSH karke server par jayein, phir **copy-paste**:
@@ -59,7 +138,8 @@ SSH karke server par jayein, phir **copy-paste**:
 mkdir -p ~/db-backup && cd ~/db-backup
 
 BASE="https://raw.githubusercontent.com/Mr-argha-das/wecare-app/arena/ed1f36ce-wecare-app/db-backup"
-for f in backup.sh restore.sh backup_json.py restore_json.py README.md; do
+for f in backup.sh restore.sh backup_json.py restore_json.py \
+         mongo_uri.py server_backup.py reset_and_create_admin.py README.md; do
   curl -fsSL "$BASE/$f" -o "$f"
 done
 
