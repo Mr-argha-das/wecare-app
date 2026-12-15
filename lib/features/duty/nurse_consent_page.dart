@@ -2,7 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:healthcare/config/feature_flags.dart';
 import 'package:healthcare/core/network/api_client.dart';
+import 'package:healthcare/features/auth/login_page.dart';
 import 'package:healthcare/core/storage/token_storage.dart';
 import 'package:healthcare/core/theme/app_theme.dart';
 import 'package:healthcare/core/utils/app_message.dart';
@@ -90,8 +92,11 @@ class _NurseConsentPageState extends State<NurseConsentPage> {
       return;
     }
 
-    final confirmed = await _showPaymentConfirmationDialog();
-    if (!confirmed) return;
+    // 💸 Payment sirf tab maangte hain jab flag on ho.
+    if (kRequireOnboardingPayment) {
+      final confirmed = await _showPaymentConfirmationDialog();
+      if (!confirmed) return;
+    }
 
     setState(() => loading = true);
 
@@ -118,6 +123,20 @@ class _NurseConsentPageState extends State<NurseConsentPage> {
       );
 
       AppMessage.snack = Lang.t("signup_done");
+
+      if (!kRequireOnboardingPayment) {
+        // 🆓 Free signup: Razorpay bilkul skip. Signature submit ho chuka
+        // hai, ab bas login par bhej dete hain (admin approval ke baad
+        // nurse normally login kar lega).
+        log("Free signup: payment skipped");
+        if (!mounted) return;
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (_) => const LoginPage()),
+          (_) => false,
+        );
+        return;
+      }
 
       await _service.createOrder(userId: nurseId);
       log("Order created → waiting for Razorpay result");

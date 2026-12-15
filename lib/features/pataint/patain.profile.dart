@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:healthcare/config/feature_flags.dart';
 import 'package:healthcare/core/network/api_client.dart';
 import 'package:healthcare/core/network/base.dart';
 import 'package:healthcare/core/storage/token_storage.dart';
@@ -100,6 +101,15 @@ class _PataintProfilePageState extends State<PataintProfilePage> {
 
   Future<void> _bootstrap() async {
     try {
+      // 🆓 Free mode: patient ko bina payment ke profile mil jaata hai.
+      if (!kRequireOnboardingPayment) {
+        setState(() {
+          future = ApiClient.get("/patient/profile/view");
+          _checkingPayment = false;
+        });
+        return;
+      }
+
       final payment = await ApiClient.get("/payments/my-status");
       if (!mounted) return;
 

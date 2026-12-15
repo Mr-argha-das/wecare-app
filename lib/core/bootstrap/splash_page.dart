@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:healthcare/features/doctor/doctor_home.dart';
 import 'package:healthcare/features/pataint/patain.profile.dart';
 import 'package:healthcare/features/staff/staff_profile_complaints_page.dart';
+import 'package:healthcare/config/feature_flags.dart';
 import 'package:healthcare/features/payment/payment_verification_page.dart';
 import '../storage/payment_storage.dart';
 import '../../core/storage/token_storage.dart';
@@ -29,7 +30,13 @@ class _SplashPageState extends State<SplashPage> {
 
     if (!mounted) return;
 
-    if (pendingPayment != null) {
+    // 🆓 Free mode: purane adhoore payment ko resume nahi karte, warna
+    // jin users ka ek payment beech me atka tha unhe har baar Razorpay
+    // screen dikhti rahegi. Saved entry saaf kar dete hain.
+    if (pendingPayment != null && !kRequireOnboardingPayment) {
+      await PaymentStorage.clear();
+      if (!mounted) return;
+    } else if (pendingPayment != null) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(

@@ -53,3 +53,16 @@ app.*.map.json
 *.keystore
 key.properties
 !android/key.properties.example
+
+# CI build logs (sirf failure par commit hote hain)
+build-error.txt
+build-aab.log
+build-apk.log
+
+# Database dumps - NEVER commit (patient data)
+db-backup/dumps/
+*.archive.gz
+*.json.gz
+
+# Mongo credentials file - NEVER commit
+db-backup/mongo.env
